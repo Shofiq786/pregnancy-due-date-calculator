@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pregnancy Calendar & Due Date Calculator</title>
+  <link rel="stylesheet" href="pregnecy.css">
+</head>
+<body>
+ <div class="calcluter-main">
+  <div class="container">
+    <h2 class="calculator-head">Pregnancy Due Date Calculator</h2>
+
+    <div class="form-group">
+      <label class="calculator-label">Calculate Based On:</label>
+      <select class="calculator-select" id="method" onchange="updateForm()">
+        <option value="lmp">Last Period (LMP)</option>
+        <option value="conception">Conception Date</option>
+        <option value="ultrasound">Ultrasound Date</option>
+        <option value="ivf">IVF Transfer Date</option>
+      </select>
+    </div>
+
+    <!-- LMP -->
+    <div id="lmpFields">
+      <div class="form-group">
+        <label class="calculator-label">First Day of Last Menstrual Period*:</label>
+        <input class="calculate-input" type="date" id="lmpDate" required />
+      </div>
+      <div class="form-group">
+        <label class="calculator-label">Average Length of Cycles (days):</label>
+        <input class="calculate-input" type="number" id="cycleLength" value="28" min="22" max="44" />
+      </div>
+      <p class="note">* Ranges from 22 to 44 days. 28 days is the average for most women. Leave 28 if unsure.</p>
+    </div>
+
+    <!-- Conception -->
+    <div id="conceptionFields" class="hidden">
+      <div class="form-group">
+        <label class="calculator-label">Estimated Conception Date:</label>
+        <input class="calculate-input" type="date" id="conceptionDate" required />
+      </div>
+    </div>
+
+    <!-- Ultrasound -->
+    <div id="ultrasoundFields" class="hidden">
+      <div class="form-group">
+        <label class="calculator-label">Ultrasound Date:</label>
+        <input class="calculate-input" type="date" id="usDate" required />
+      </div>
+      <div class="form-group">
+        <label class="calculator-label">Gestational Age at Ultrasound (weeks + days):</label>
+        <input class="calculate-input" type="number" id="usWeeks" placeholder="Weeks" min="0" style="width:48%; margin-right:4%;" />
+        <input class="calculate-input" type="number" id="usDays" placeholder="Days" min="0" max="6" style="width:48%;" />
+      </div>
+    </div>
+
+    <!-- IVF -->
+    <div id="ivfFields" class="hidden">
+      <div class="form-group">
+        <label class="calculator-label">IVF Transfer Date:</label>
+        <input class="calculate-input" type="date" id="ivfDate" required />
+      </div>
+      <div class="form-group">
+        <label class="calculator-label">Embryo Age at Transfer:</label>
+        <select class="calculator-select" id="ivfEmbryoAge">
+          <option value="5">5-day (Blastocyst) - Most common</option>
+          <option value="3">3-day embryo</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="calculate-button" onclick="calculateDueDate()">CALCULATE!</button>
+
+    <div id="result">
+      <div class="due-card">
+        <div class="due-title">YOUR BABY IS DUE:</div>
+        <div class="due-number" id="dueDay">9</div>
+        <div class="due-month" id="dueMonth">Dec 2026</div>
+      </div>
+
+      <div class="week-circle">
+        <div class="circle-bg">
+          <div class="circle-inner">
+            <div class="week-num" id="weekNum">1</div>
+            <div class="week-text">WEEK</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="week-info">
+        You Are Currently in Your <span id="weekOrdinal">1st</span> WEEK OF PREGNANCY
+      </div>
+
+      <div class="progress-section">
+        <div class="progress-label">PROGRESS</div>
+        <div class="progress-bar">
+          <div id="progressFill" class="progress-fill"></div>
+          <div class="progress-text" id="progressText">3%</div>
+        </div>
+        <div class="progress-desc">
+          You are <span id="progressDesc">3%</span> of the way through your pregnancy.
+        </div>
+      </div>
+
+      <!-- Week Advice Section (this will be filled dynamically) -->
+      <div id="weekAdvice" class="week-advice"></div>
+
+      <p class="note">This is an estimate based on averages. Not a medical diagnosis. Consult your doctor.</p>
+    </div>
+   </div>
+  </div>
+  <script src="pregnecy.js"></script>
+</body>
+</html>
